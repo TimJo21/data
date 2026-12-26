@@ -1,7 +1,7 @@
 # 보스턴 주택 데이터: 교육용 회귀 예제
 # 실행: pip install pandas scikit-learn
 #       python boston_regression_example.py
-# 이 스크립트와 load_boston.csv를 같은 폴더에 둔다.
+# 이 스크립트와 load_boston().csv를 같은 폴더에 둔다.
 # PRICE는 당시 지역별 주택 가격 중앙값(천 달러), 상한은 50이다.
 # 오래된 데이터이며 인종·사회적 편향이 포함되어 실제 주택 결정에 쓰면 안 된다.
 # 인종에서 유래한 B 변수는 제외하지만, 이것만으로 편향이 제거되지는 않는다.
@@ -18,7 +18,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 # 1. CSV 확인: 작업 디렉터리와 무관하게 스크립트 옆 파일을 읽는다.
-data_path = Path(__file__).resolve().with_name("load_boston.csv")
+data_path = Path(__file__).resolve().with_name("load_boston().csv")
 df = pd.read_csv(data_path)
 print("데이터 크기:", df.shape)
 print("열 이름:", df.columns.tolist())
