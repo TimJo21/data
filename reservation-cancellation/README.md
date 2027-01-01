@@ -1,5 +1,21 @@
 # 객실 예약 취소 예측
 
+## v1.2 · 취소 위험 순위와 확률 보정
+
+[결과와 코드](./Reservation_v1.2.ipynb) · [Colab에서 실행](https://colab.research.google.com/github/TimJo21/data/blob/main/reservation-cancellation/Reservation_v1.2.ipynb)
+
+매일 최대 10건을 확인할 때 실제 취소 **2,815건**을 찾았다. v1.1과 같은 3,593건을 확인해 74건을 더 포착했다. 날짜별 대응 부트스트랩 95% 구간은 +37~+112건이다. 실제 취소 예방 효과는 별도 실험이 필요하다.
+
+| 2021년 26,145건 | 정확도 | ROC-AUC | Brier ↓ | 일별 최대 10건 정밀도 |
+|---|---:|---:|---:|---:|
+| v1.1 분기 재학습 | 69.26% | 0.7828 | 0.1932 | 76.29% |
+| v1.2 보정 후 0.41 | 68.32% | 0.7919 | 0.1889 | 78.35% |
+| v1.2 보정 전 0.50 (참고) | 71.34% | 0.7919 | 0.1855 | 78.35% |
+
+2019~2020년 분기별 예측으로 CatBoost와 ExtraTrees를 1:1로 결합하고 시그모이드 보정과 임계값을 선택했다. 분기마다 재학습하고, 퇴실 예정일이 지난 예약의 통계를 매일 갱신한다. CatBoost TreeSHAP과 최종 확률에 대한 변수군별 Shapley 분석을 제공한다.
+
+**운영 판단**  검토 순위에는 v1.2를 우선 시험한다. 전체 분류는 오탐이 622건 늘어 기존 기준을 유지한다. 보정 전 0.50 정책은 새 기간에서 검증할 후보다. 2021년은 반복 관찰한 벤치마크다.
+
 ## v1.1 · 과거 이력과 분기 재학습
 
 [분석 노트북과 실행 결과](./Reservation_v1.1.ipynb) · [Colab에서 실행](https://colab.research.google.com/github/TimJo21/data/blob/main/reservation-cancellation/Reservation_v1.1.ipynb)
